@@ -1,0 +1,21 @@
+# config/risk_weights.yaml
+# Defines the risk contribution of each data source, as per the document [cite: 20]
+
+weights:
+  # Maintenance (AOG, frequent faults) is high risk
+  MAINTENANCE: 2.0
+  # Crew (rest, duty) is a critical compliance risk
+  CREW: 1.8
+  # Weather (severe) is a known high-impact risk
+  WEATHER: 1.5
+  # FLIFO (cascading delays) is a medium risk
+  FLIFO: 1.2
+  # AODB (gate/runway) is a localized, lower-impact risk
+  AODB: 0.8
+  # ACARS (telemetry) is an early warning, so we give it a moderate weight
+  ACARS: 1.0
+
+# Thresholds from the document for "Decisioning and Agentic Actions" [cite: 20, 22]
+thresholds:
+  human_review_required: 20.0
+  automatic_mitigation_trigger: 40.0

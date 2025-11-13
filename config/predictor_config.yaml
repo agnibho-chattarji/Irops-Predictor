@@ -1,0 +1,44 @@
+# config/predictor_config.yaml
+
+# Points to the directory where your synthetic CSVs are located
+data_paths:
+  base_dir: "data/" 
+  
+  # --- Core Files ---
+  schedule: "data/schedule.csv"
+  flifo: "data/flifo.csv"
+  
+  # --- Anomaly Sources ---
+  acars: "data/acars.csv"
+  aodb: "data/aodb.csv"
+  maintenance: "data/maintenance.csv"
+  weather: "data/weather.csv"
+  
+  # --- Target Variable File ---
+  # The 'irops' file contains our labels (y) for training
+  irops_labels: "data/irops.csv" 
+  
+  # --- Crew Files ---
+  # The 'crew_duty_logs' file contains the violations
+  crew_duty_logs: "data/crew_duty_logs.csv" 
+  
+  # --- Passenger Files (for future use) ---
+  itinerary: "data/itinerary.csv"
+  passenger: "data/passenger.csv"
+  loyalty: "data/loyalty.csv"
+
+# Configuration for the risk scorer
+risk_scoring:
+  # Time window (in hours) to look back for anomalies before departure
+  lookback_window_hours: 6
+  # Time window (in hours) to look ahead for prediction
+  prediction_window_hours: 12
+
+  PREDICTOR_FEATURES:
+  - delay_risk_score
+  - anomaly_count_last_6h
+  - prior_delays_tail
+  - prior_crew_violations
+  - weather_score
+  - maint_score
+  - crew_duty_stress_score

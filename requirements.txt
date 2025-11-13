@@ -1,0 +1,5 @@
+# requirements.txt
+pandas
+pyyaml
+scikit-learn
+xgboost  # Using XGBoost as it's excellent for "combinations" of features
